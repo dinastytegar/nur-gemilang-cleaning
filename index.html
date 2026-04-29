@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<title>Nur Gemilang Cleaning</title>
+
+<style>
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* PAGE */
+.page {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 100%;
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.page.active {
+  left: 0;
+  opacity: 1;
+}
+
+/* BACKGROUND */
+.hero { background: url('bg.jpg') center/cover no-repeat; }
+.general-bg { background: url('general.jpg') center/cover no-repeat; }
+.deep-bg { background: url('deep.jpg') center/cover no-repeat; }
+.move-bg { background: url('move.jpg') center/cover no-repeat; }
+.sofa-bg { background: url('Sofa.jpg') center/cover no-repeat; }
+.kasur-bg { background: url('Kasur.jpg') center/cover no-repeat; }
+
+/* OVERLAY */
+.overlay {
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+}
+
+/* CONTENT */
+.content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  text-align: center;
+  padding: 40px 20px 100px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* TITLE */
+h1,h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* BUTTON */
+.btn {
+  background:#25D366;
+  padding:12px 25px;
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+  display:inline-block;
+  margin-top:20px;
+}
+
+/* CARD (UPDATED - lebih padat) */
+.card {
+  background:white;
+  color:black;
+  margin:10px auto;
+  padding:14px;
+  max-width:380px;
+  border-radius:10px;
+  box-shadow:0 8px 18px rgba(0,0,0,0.15);
+  cursor:pointer;
+  line-height:1.4;
+}
+
+/* ITEM (UPDATED - lebih compact) */
+.item {
+  background:white;
+  color:black;
+  margin:10px auto;
+  padding:14px;
+  border-radius:10px;
+  max-width:380px;
+  line-height:1.4;
+}
+
+/* IMAGE */
+.img {
+  width:100%;
+  max-width:230px;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+
+/* PRICE */
+.price {
+  font-weight:bold;
+}
+
+/* BACK */
+.back-fixed {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: white;
+  color: #25D366;
+  padding:8px 14px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* HOME */
+.home-fixed {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  color: #25D366;
+  padding:8px 14px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ========================= */
+/* FIX KHUSUS SOFA & KASUR   */
+/* ========================= */
+
+.flex-grid {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 10px 0;
+}
+
+/* ORDER SOFA */
+.sofa-besar { order: 1; }
+.sofa-kecil { order: 2; }
+.sofa-sedang { order: 3; }
+
+/* ORDER KASUR */
+.kasur-king { order: 1; }
+.kasur-single { order: 2; }
+.kasur-queen { order: 3; }
+
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home" class="page active hero">
+<div class="overlay"></div>
+<div class="content">
+<h1>Nur Gemilang Cleaning</h1>
+<p>Jasa cleaning profesional rumah & kantor</p>
+<p>Karawang • Cikarang • Cikampek</p>
+
+<a class="btn" onclick="go('services')">Lihat Layanan</a>
+</div>
+</div>
+
+<!-- SERVICES -->
+<div id="services" class="page hero">
+<div class="overlay"></div>
+<div class="content">
+
+<h2>Layanan Kami</h2>
+
+<div class="card" onclick="go('general')">
+<b>General Cleaning</b>
+<p>Pembersihan rutin agar rumah selalu bersih & nyaman setiap hari</p>
+</div>
+
+<div class="card" onclick="go('deep')">
+<b>Deep Cleaning</b>
+<p>Pembersihan detail hingga ke noda membandel & area tersembunyi</p>
+</div>
+
+<div class="card" onclick="go('move')">
+<b>Move In / Out</b>
+<p>Bersih total rumah kosong sebelum atau sesudah pindahan</p>
+</div>
+
+<h2>Tambahan</h2>
+
+<div class="card" onclick="go('sofa')">
+<b>Cuci Sofa</b>
+<p>Sofa bersih, wangi & bebas noda</p>
+</div>
+
+<div class="card" onclick="go('kasur')">
+<b>Cuci Kasur</b>
+<p>Bebas tungau & debu, tidur lebih sehat</p>
+</div>
+
+<div class="back-fixed" onclick="go('home')">← Kembali</div>
+<div class="home-fixed" onclick="go('home')">🏠 Home</div>
+
+</div>
+</div>
+
+<!-- GENERAL -->
+<div id="general" class="page general-bg">
+<div class="overlay"></div>
+<div class="content">
+
+<h2>General Cleaning</h2>
+
+<div class="item">
+<p>< 25m² | 1–2 orang | 2–4 jam</p>
+<p class="price">Rp300k – Rp600k</p>
+</div>
+
+<div class="item">
+<p>25–50m² | 1–2 orang | 3–5 jam</p>
+<p class="price">Rp500k – Rp900k</p>
+</div>
+
+<div class="item">
+<p>50–100m² | 2–3 orang | 4–6 jam</p>
+<p class="price">Rp1.2jt – Rp2jt</p>
+</div>
+
+<a href="https://wa.me/6281387731985" class="btn">Booking Sekarang</a>
+
+<div class="back-fixed" onclick="go('services')">← Kembali</div>
+<div class="home-fixed" onclick="go('home')">🏠 Home</div>
+
+</div>
+</div>
+
+<!-- DEEP -->
+<div id="deep" class="page deep-bg">
+<div class="overlay"></div>
+<div class="content">
+
+<h2>Deep Cleaning</h2>
+
+<div class="item">
+<p>< 25m² | 3–4 jam</p>
+<p class="price">Rp500k – Rp900k</p>
+</div>
+
+<div class="item">
+<p>25–50m² | 4–6 jam</p>
+<p class="price">Rp1jt – Rp1.8jt</p>
+</div>
+
+<div class="item">
+<p>50–100m² | 6–8 jam</p>
+<p class="price">Rp1.5jt – Rp3jt</p>
+</div>
+
+<a href="https://wa.me/6281387731985" class="btn">Booking Sekarang</a>
+
+<div class="back-fixed" onclick="go('services')">← Kembali</div>
+<div class="home-fixed" onclick="go('home')">🏠 Home</div>
+
+</div>
+</div>
+
+<!-- MOVE -->
+<div id="move" class="page move-bg">
+<div class="overlay"></div>
+<div class="content">
+
+<h2>Move In / Out</h2>
+
+<div class="item">
+<p>All area | 2–6 jam</p>
+<p class="price">Rp500k – Rp2jt</p>
+</div>
+
+<a href="https://wa.me/6281387731985" class="btn">Booking Sekarang</a>
+
+<div class="back-fixed" onclick="go('services')">← Kembali</div>
+<div class="home-fixed" onclick="go('home')">🏠 Home</div>
+
+</div>
+</div>
+
+<!-- SOFA -->
+<div id="sofa" class="page sofa-bg">
+<div class="overlay"></div>
+<div class="content">
+
+<h2>Cuci Sofa</h2>
+
+<div class="flex-grid">
+
+<div class="item sofa-besar">
+<img src="Sofa besar.jpg" class="img">
+<p>L / besar (ruang luas)</p>
+<p class="price">Rp300k – Rp500k</p>
+</div>
+
+<div class="item sofa-kecil">
+<img src="Sofa kecil.jpg" class="img">
+<p>1–2 dudukan (ruang kecil)</p>
+<p class="price">Rp100k – Rp200k</p>
+</div>
+
+<div class="item sofa-sedang">
+<img src="sofa sedang.jpg" class="img">
+<p>3 dudukan (standar keluarga)</p>
+<p class="price">Rp200k – Rp350k</p>
+</div>
+
+</div>
+
+<a href="https://wa.me/6281387731985" class="btn">Booking Sekarang</a>
+
+<div class="back-fixed" onclick="go('services')">← Kembali</div>
+<div class="home-fixed" onclick="go('home')">🏠 Home</div>
+
+</div>
+</div>
+
+<!-- KASUR -->
+<div id="kasur" class="page kasur-bg">
+<div class="overlay"></div>
+<div class="content">
+
+<h2>Cuci Kasur</h2>
+
+<div class="flex-grid">
+
+<div class="item kasur-king">
+<img src="kingSize.jpg" class="img">
+<p>King (keluarga besar)</p>
+<p class="price">Rp250k – Rp450k</p>
+</div>
+
+<div class="item kasur-single">
+<img src="kasurkecil.jpg" class="img">
+<p>Single (1 orang)</p>
+<p class="price">Rp100k – Rp200k</p>
+</div>
+
+<div class="item kasur-queen">
+<img src="kasursedang.jpg" class="img">
+<p>Queen (2 orang)</p>
+<p class="price">Rp200k – Rp350k</p>
+</div>
+
+</div>
+
+<a href="https://wa.me/6281387731985" class="btn">Booking Sekarang</a>
+
+<div class="back-fixed" onclick="go('services')">← Kembali</div>
+<div class="home-fixed" onclick="go('home')">🏠 Home</div>
+
+</div>
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+
+  setTimeout(()=>{
+    document.getElementById(id).classList.add('active');
+  },100);
+
+  document.querySelectorAll('.content').forEach(c=>{
+    c.scrollTop = 0;
+  });
+}
+</script>
+
+</body>
+</html>
